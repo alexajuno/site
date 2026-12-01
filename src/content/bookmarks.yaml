@@ -1,3 +1,6 @@
 - url: https://google.github.io/eng-practices/review/developer/small-cls.html
   title: Small CLs
   added: 2026-10-08
+- url: https://yalereview.org/article/melanie-mitchell-jagged-intelligence
+  title: Jagged Intelligence
+  added: 2026-12-01
