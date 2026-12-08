@@ -1,390 +1,338 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
-@import "@fontsource-variable/inter";
-@import "@fontsource-variable/literata/opsz.css";
-@import "@fontsource-variable/literata/opsz-italic.css";
 @import "@fontsource-variable/jetbrains-mono";
-
-@plugin "@tailwindcss/typography";
+@import "@fontsource-variable/jetbrains-mono/wght-italic.css";
 
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
     --font-mono: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, Menlo, monospace;
-    --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
-    --font-heading: var(--font-serif);
-    --font-serif: 'Literata Variable', ui-serif, Georgia, serif;
-    --color-sidebar-ring: var(--sidebar-ring);
-    --color-sidebar-border: var(--sidebar-border);
-    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-    --color-sidebar-accent: var(--sidebar-accent);
-    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-    --color-sidebar-primary: var(--sidebar-primary);
-    --color-sidebar-foreground: var(--sidebar-foreground);
-    --color-sidebar: var(--sidebar);
-    --color-chart-5: var(--chart-5);
-    --color-chart-4: var(--chart-4);
-    --color-chart-3: var(--chart-3);
-    --color-chart-2: var(--chart-2);
-    --color-chart-1: var(--chart-1);
-    --color-ring: var(--ring);
-    --color-input: var(--input);
-    --color-border: var(--border);
-    --color-destructive: var(--destructive);
-    --color-accent-foreground: var(--accent-foreground);
-    --color-accent: var(--accent);
-    --color-muted-foreground: var(--muted-foreground);
-    --color-muted: var(--muted);
-    --color-secondary-foreground: var(--secondary-foreground);
-    --color-secondary: var(--secondary);
-    --color-primary-foreground: var(--primary-foreground);
-    --color-primary: var(--primary);
-    --color-popover-foreground: var(--popover-foreground);
-    --color-popover: var(--popover);
-    --color-card-foreground: var(--card-foreground);
-    --color-card: var(--card);
-    --color-foreground: var(--foreground);
-    --color-background: var(--background);
-    --color-date: var(--date);
-    --color-date-tint: var(--date-tint);
-    --color-site: var(--site);
-    --color-site-tint: var(--site-tint);
+    --font-sans: var(--font-mono);
+    --font-heading: var(--font-mono);
+
+    --color-app: var(--bg-app);
+    --color-panel: var(--bg-panel);
+    --color-raised: var(--bg-raised);
+    --color-pop: var(--bg-pop);
+    --color-tip: var(--bg-tip);
+    --color-active: var(--bg-active);
+    --color-line: var(--border-1);
+    --color-line-2: var(--border-2);
+    --color-line-pop: var(--border-pop);
+    --color-line-tip: var(--border-tip);
+    --color-heading: var(--text-heading);
+    --color-ink: var(--text-1);
+    --color-ink-2: var(--text-2);
+    --color-ink-3: var(--text-3);
+    --color-ink-4: var(--text-4);
+    --color-brand: var(--brand);
     --color-link: var(--link);
-    --color-link-tint: var(--link-tint);
-    --color-here: var(--here);
-    --color-here-tint: var(--here-tint);
-    --color-here-text: var(--here-text);
-    --color-heading: var(--heading);
-    --radius-sm: calc(var(--radius) * 0.6);
-    --radius-md: calc(var(--radius) * 0.8);
-    --radius-lg: var(--radius);
-    --radius-xl: calc(var(--radius) * 1.4);
-    --radius-2xl: calc(var(--radius) * 1.8);
-    --radius-3xl: calc(var(--radius) * 2.2);
-    --radius-4xl: calc(var(--radius) * 2.6);
+    --color-selection: var(--selection);
+    --color-on-selection: var(--on-selection);
+    --color-selection-icon: var(--selection-icon);
+    --color-warning: var(--warning);
+
+    --color-background: var(--bg-panel);
+    --color-foreground: var(--text-1);
+    --color-popover: var(--bg-pop);
+    --color-popover-foreground: var(--text-1);
+    --color-primary: var(--brand);
+    --color-primary-foreground: #ffffff;
+    --color-muted: var(--bg-raised);
+    --color-muted-foreground: var(--text-3);
+    --color-accent: var(--bg-raised);
+    --color-accent-foreground: var(--text-1);
+    --color-border: var(--border-2);
+    --color-input: var(--border-3);
+    --color-ring: var(--brand);
+
+    --radius-sm: 4px;
+    --radius-md: 6px;
+    --radius-lg: 6px;
+    --radius-xl: 10px;
+    --radius-row: 6px;
+    --radius-block: 8px;
+    --radius-panel: 10px;
+
+    --shadow-pop: rgb(0 0 0 / 0.12) 0 6px 20px;
 }
 
-/*
- * The Paper palette, from the user's personal theme: eight ramps on one
- * lightness scale. Step 700 on light and step 400 on dark read at 5.5:1 or
- * more, so text takes those, and a tint pairs a hue's 100 with its 700.
- */
 :root {
-    --paper-50: #F9F5ED; --paper-100: #F3EEE3; --paper-200: #EAE2D4; --paper-300: #DBD1C1; --paper-400: #BBAF9F; --paper-500: #978A7B; --paper-600: #75695D; --paper-700: #5E5349; --paper-800: #443B34; --paper-900: #2E2723; --paper-950: #1D1815;
-    --clay-50: #FEF3E7; --clay-100: #FDE7D0; --clay-200: #F9D1AA; --clay-300: #F0B280; --clay-400: #DE8C59; --clay-500: #CC6F46; --clay-600: #A64F2D; --clay-700: #8D4128; --clay-800: #6B301E; --clay-900: #4E2116; --clay-950: #33160F;
-    --brick-50: #FFF2EF; --brick-100: #FFE4E0; --brick-200: #FECBC3; --brick-300: #F6ABA0; --brick-400: #E68378; --brick-500: #D4665C; --brick-600: #AC4740; --brick-700: #923B36; --brick-800: #6E2B28; --brick-900: #501E1C; --brick-950: #341412;
-    --honey-50: #FAF5EA; --honey-100: #F4EAD6; --honey-200: #EBD6B3; --honey-300: #DCBC84; --honey-400: #C89B4C; --honey-500: #B6811D; --honey-600: #906100; --honey-700: #7B5100; --honey-800: #5E3B00; --honey-900: #452A00; --honey-950: #2D1B03;
-    --moss-50: #F3F7EF; --moss-100: #E7EEDF; --moss-200: #D2DEC2; --moss-300: #B7C99E; --moss-400: #96AD73; --moss-500: #7F9654; --moss-600: #607536; --moss-700: #52622C; --moss-800: #3D4920; --moss-900: #2C3416; --moss-950: #1C220E;
-    --sea-50: #EFF7F7; --sea-100: #DFEFEF; --sea-200: #C2E0E0; --sea-300: #9DCBCB; --sea-400: #70B0B1; --sea-500: #4F9A9C; --sea-600: #2F797B; --sea-700: #276668; --sea-800: #1C4C4E; --sea-900: #133738; --sea-950: #0D2325;
-    --denim-50: #F0F6FC; --denim-100: #E1EDF9; --denim-200: #C7DCF2; --denim-300: #A6C4E6; --denim-400: #7FA7D4; --denim-500: #638FC2; --denim-600: #466E9D; --denim-700: #3B5D85; --denim-800: #2B4564; --denim-900: #1F3148; --denim-950: #14202F;
-    --plum-50: #FAF2F8; --plum-100: #F5E6F1; --plum-200: #EAD0E4; --plum-300: #DAB3D2; --plum-400: #C390BA; --plum-500: #AF76A5; --plum-600: #8B5783; --plum-700: #75496F; --plum-800: #583654; --plum-900: #3F263C; --plum-950: #291927;
+    --bg-app: #e9eaee;
+    --bg-panel: #ffffff;
+    --bg-raised: #f7f8f9;
+    --bg-pop: #ffffff;
+    --bg-tip: #ffffff;
+    --bg-active: #d2d3d6;
+    --border-1: #e9eaee;
+    --border-2: #dddfe4;
+    --border-3: #d1d3d9;
+    --border-pop: #d1d3d9;
+    --border-tip: #d1d3d9;
+    --text-heading: #000000;
+    --text-1: #000000;
+    --text-2: #212326;
+    --text-3: #5f6269;
+    --text-4: #73767c;
+    --brand: #3871e1;
+    --link: #2f5eb9;
+    --selection: #d0dffe;
+    --on-selection: #000000;
+    --selection-icon: #2f5eb9;
+    --warning: #a56906;
+    --scrim: rgb(0 0 0 / 0.25);
+
+    --code-inline: #0033b3;
+    --astro-code-foreground: #212326;
+    --astro-code-background: var(--bg-raised);
+    --astro-code-token-keyword: #0033b3;
+    --astro-code-token-function: #00627a;
+    --astro-code-token-parameter: #080808;
+    --astro-code-token-string: #067d17;
+    --astro-code-token-string-expression: #067d17;
+    --astro-code-token-constant: #1750eb;
+    --astro-code-token-comment: #8c8c8c;
+    --astro-code-token-punctuation: #080808;
+    --astro-code-token-link: #006dcc;
 }
 
-/*
- * The theme's roles, from ~/projects/muse/setup/theme/roles.json: what each
- * colour is for, so dark mode is one swap. Light is Paper.
- */
-:root {
-    --bg-app: var(--paper-100);
-    --bg-panel: var(--paper-50);
-    --bg-raised: var(--paper-50);
-    --bg-hover: var(--paper-200);
-    --bg-active: var(--paper-300);
-    --border-1: var(--paper-200);
-    --border-2: var(--paper-300);
-    --border-3: var(--paper-400);
-    --text-1: var(--paper-950);
-    --text-2: var(--paper-900);
-    --text-3: var(--paper-700);
-    --text-4: var(--paper-600);
-    --text-5: var(--paper-500);
-    --accent: var(--clay-500);
-    --accent-hover: var(--clay-400);
-    --on-accent: var(--paper-950);
-    --accent-text: var(--clay-700);
-    --link: var(--denim-700);
-    --selection: var(--paper-300);
-    --success: var(--moss-700);
-    --warning: var(--honey-700);
-    --danger: var(--brick-700);
-    --info: var(--denim-700);
-    --diff-add: var(--moss-100);
-    --diff-remove: var(--brick-100);
-    --code-keyword: var(--plum-700);
-    --code-function: var(--denim-700);
-    --code-type: var(--sea-700);
-    --code-string: var(--moss-700);
-    --code-number: var(--honey-700);
-    --code-constant: var(--brick-700);
-    --code-comment: var(--paper-600);
-}
-
-/*
- * The site's tokens, each a role. Orange (accent) only marks where you are;
- * every other hue has one job, tone on tone.
- */
-:root, .dark {
-    --background: var(--bg-app);
-    --foreground: var(--text-2);
-    --card: var(--bg-raised);
-    --card-foreground: var(--text-2);
-    --popover: var(--bg-raised);
-    --popover-foreground: var(--text-2);
-    --primary: var(--accent);
-    --primary-foreground: var(--on-accent);
-    --secondary: var(--bg-hover);
-    --secondary-foreground: var(--text-2);
-    --muted: var(--bg-hover);
-    --muted-foreground: var(--text-3);
-    --accent-foreground: var(--text-1);
-    --destructive: var(--danger);
-    --border: var(--border-1);
-    --input: var(--border-2);
-    --ring: var(--accent);
-    --chart-1: var(--accent);
-    --chart-2: var(--code-type);
-    --chart-3: var(--warning);
-    --chart-4: var(--code-keyword);
-    --chart-5: var(--text-4);
-    --radius: 0.25rem;
-    --sidebar: var(--bg-raised);
-    --sidebar-foreground: var(--text-2);
-    --sidebar-primary: var(--accent);
-    --sidebar-primary-foreground: var(--on-accent);
-    --sidebar-accent: var(--bg-hover);
-    --sidebar-accent-foreground: var(--text-1);
-    --sidebar-border: var(--border-1);
-    --sidebar-ring: var(--accent);
-
-    --heading: var(--text-1);
-    --here: var(--accent);
-    --here-text: var(--accent-text);
-    --here-tint: var(--bg-active);
-}
-
-/* The site's own jobs the roles do not name: a date is honey, a link's site is sea. */
-:root {
-    --date: var(--honey-700);
-    --date-tint: var(--honey-100);
-    --site: var(--sea-700);
-    --site-tint: var(--sea-100);
-    --link-tint: var(--denim-200);
-
-    /* The desk drawing. */
-    --wall-top: #EFE5D3;
-    --wall-bottom: #E8DBC4;
-    --glow-1: #FFF6E6;
-    --glow-2: #F6E6CC;
-    --glow-3: #ECDDC3;
-    --desk: #E2C48F;
-    --desk-edge: #F2E3C6;
-    --pool-1: #F9EBD3;
-    --pool-2: #EFD3A4;
-    --shadow: #B89A6A;
-    --lamp: var(--paper-300);
-    --lamp-shade: var(--paper-300);
-    --lamp-shade-dark: var(--paper-400);
-    --lamp-base: var(--paper-100);
-    --lamp-base-side: var(--paper-400);
-    --lamp-mouth: #FFF8EC;
-    --laptop-lid: var(--paper-950);
-    --laptop-body: var(--paper-900);
-    --laptop-keys: var(--paper-800);
-    --pot: var(--paper-200);
-    --pot-side: var(--paper-300);
-}
-
-/* Dark is Coffee: the same desk after dark. */
 .dark {
-    --bg-app: var(--paper-950);
-    --bg-panel: var(--paper-950);
-    --bg-raised: var(--paper-900);
-    --bg-hover: var(--paper-900);
-    --bg-active: var(--paper-800);
-    --border-1: var(--paper-900);
-    --border-2: var(--paper-800);
-    --border-3: var(--paper-700);
-    --text-1: var(--paper-50);
-    --text-2: var(--paper-100);
-    --text-3: var(--paper-400);
-    --text-4: var(--paper-500);
-    --text-5: var(--paper-600);
-    --accent: var(--clay-400);
-    --accent-hover: var(--clay-300);
-    --on-accent: var(--paper-950);
-    --accent-text: var(--clay-400);
-    --link: var(--denim-400);
-    --selection: var(--paper-800);
-    --success: var(--moss-400);
-    --warning: var(--honey-400);
-    --danger: var(--brick-400);
-    --info: var(--denim-400);
-    --diff-add: var(--moss-900);
-    --diff-remove: var(--brick-900);
-    --code-keyword: var(--plum-400);
-    --code-function: var(--denim-400);
-    --code-type: var(--sea-400);
-    --code-string: var(--moss-400);
-    --code-number: var(--honey-400);
-    --code-constant: var(--brick-400);
-    --code-comment: var(--paper-500);
+    --bg-app: #26282c;
+    --bg-panel: #191a1c;
+    --bg-raised: #212326;
+    --bg-pop: #26282c;
+    --bg-tip: #33353b;
+    --bg-active: #404245;
+    --border-1: #26282c;
+    --border-2: #33353b;
+    --border-3: #4c4f56;
+    --border-pop: #40434a;
+    --border-tip: #40434a;
+    --text-heading: #dfe1e5;
+    --text-1: #d1d3d9;
+    --text-2: #c3c5cb;
+    --text-3: #9fa2a8;
+    --text-4: #73767c;
+    --link: #71a1fe;
+    --selection: #2a4371;
+    --on-selection: #ffffff;
+    --selection-icon: #bdd3ff;
+    --warning: #d59637;
+    --scrim: rgb(0 0 0 / 0.5);
 
-    --date: var(--honey-400);
-    --date-tint: var(--honey-900);
-    --site: var(--sea-400);
-    --site-tint: var(--sea-900);
-    --link-tint: var(--denim-800);
-
-    /* At night the lamp is the only light. */
-    --wall-top: #2A231F;
-    --wall-bottom: #241E1A;
-    --glow-1: #7A5532;
-    --glow-2: #3E2E22;
-    --glow-3: #2A231F;
-    --desk: #4A3826;
-    --desk-edge: #6B5232;
-    --pool-1: #C99A5E;
-    --pool-2: #7A5A36;
-    --shadow: #15110E;
-    --lamp: #BDB2A2;
-    --lamp-shade: #C9BFB0;
-    --lamp-shade-dark: #978A7B;
-    --lamp-base: #CFC5B6;
-    --lamp-base-side: #75695D;
-    --laptop-lid: #151110;
-    --laptop-body: #2A2320;
-    --laptop-keys: #3A322C;
-    --pot: #52622C;
-    --pot-side: #3D4920;
+    --code-inline: #cf8e6d;
+    --astro-code-foreground: #bcbec4;
+    --astro-code-token-keyword: #cf8e6d;
+    --astro-code-token-function: #56a8f5;
+    --astro-code-token-parameter: #bcbec4;
+    --astro-code-token-string: #6aab73;
+    --astro-code-token-string-expression: #6aab73;
+    --astro-code-token-constant: #2aacb8;
+    --astro-code-token-comment: #7a7e85;
+    --astro-code-token-punctuation: #bcbec4;
+    --astro-code-token-link: #548af7;
 }
 
 @layer base {
-  * {
-    @apply border-border outline-ring/50;
+    * {
+        @apply border-border outline-ring/50;
     }
-  html {
-    @apply font-sans;
-    -webkit-text-size-adjust: 100%;
-    /* Reserve the scrollbar track always, so a short page like 404 does not
-     * sit a scrollbar-width to the right of a long one. */
-    scrollbar-gutter: stable;
-    color-scheme: light;
+    html {
+        font-family: var(--font-mono);
+        -webkit-text-size-adjust: 100%;
+        color-scheme: light;
     }
-  html.dark {
-    color-scheme: dark;
+    html.dark {
+        color-scheme: dark;
     }
-  body {
-    @apply bg-background text-foreground antialiased;
-    font-size: 1rem;
-    line-height: 1.6;
+    body {
+        @apply bg-app text-ink antialiased;
+        font-size: 13px;
+        line-height: 1.4;
     }
-  h1, h2, h3 {
-    @apply font-semibold tracking-tight;
+    code, pre, kbd, samp {
+        font-family: var(--font-mono);
+        font-variant-ligatures: none;
     }
-  ::selection {
-    background-color: var(--selection);
-    color: var(--text-1);
+    ::selection {
+        background-color: var(--selection);
+        color: var(--on-selection);
     }
 }
 
-/* Long-form post body: a book's measure, loose leading, quiet blocks. */
 .prose-post {
-  @apply prose prose-neutral dark:prose-invert;
-  max-width: 680px;
-  --tw-prose-body: var(--foreground);
-  --tw-prose-headings: var(--foreground);
-  --tw-prose-bold: var(--foreground);
-  --tw-prose-links: var(--link);
-  --tw-prose-quotes: var(--muted-foreground);
-  --tw-prose-code: var(--foreground);
-  --tw-prose-counters: var(--muted-foreground);
-  --tw-prose-bullets: var(--date);
-  --tw-prose-hr: var(--border);
-  --tw-prose-quote-borders: var(--border);
-  font-family: var(--font-serif);
-  font-size: 1.0625rem;
-  line-height: 1.6;
+    container-type: inline-size;
+    font-size: 14px;
+    line-height: 1.75;
+    overflow-wrap: break-word;
+}
+
+.prose-post > * + * {
+    margin-top: 16px;
 }
 
 .prose-post :is(h2, h3, h4) {
-  @apply scroll-mt-24 font-semibold;
-  color: var(--heading);
+    color: var(--text-heading);
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.4;
+    margin-top: 20px;
+    scroll-margin-top: 16px;
 }
 
-.prose-post h2 {
-  @apply mt-11 mb-2.5 text-[1.4rem];
+.prose-post :is(h3, h4) {
+    font-size: 15px;
+}
+
+.prose-post :is(h2, h3, h4)::before {
+    color: var(--text-4);
+    margin-right: 0.6em;
+}
+
+.prose-post h2::before {
+    content: "##" / "";
+}
+
+.prose-post h3::before {
+    content: "###" / "";
+}
+
+.prose-post h4::before {
+    content: "####" / "";
+}
+
+.prose-post strong {
+    color: var(--text-heading);
+    font-weight: 700;
 }
 
 .prose-post a {
-  @apply font-normal underline underline-offset-4 transition-colors;
-  text-decoration-color: var(--link-tint);
-  text-decoration-thickness: 2px;
+    color: var(--link);
+    text-underline-offset: 3px;
 }
 
 .prose-post a:hover {
-  text-decoration-color: var(--link);
+    text-decoration-line: underline;
+}
+
+.prose-post ul {
+    list-style: none;
+}
+
+.prose-post ol {
+    list-style: decimal;
+    padding-left: 2.5em;
+}
+
+.prose-post ol > li::marker {
+    color: var(--text-4);
+}
+
+.prose-post li + li {
+    margin-top: 7px;
+}
+
+.prose-post li > * + * {
+    margin-top: 7px;
+}
+
+.prose-post ul > li::before {
+    content: "- " / "";
+    color: var(--text-4);
+}
+
+.prose-post ul > li > p:first-child {
+    display: inline;
+}
+
+.prose-post li > :is(ul, ol) {
+    padding-left: 2ch;
+}
+
+.prose-post h2#refs + ul {
+    font-size: 13px;
+    line-height: 1.6;
 }
 
 .prose-post :not(pre) > code {
-  @apply rounded-sm bg-card px-1.5 py-0.5 text-[0.82em] font-normal;
-  box-shadow: inset 0 0 0 1px var(--border-1);
+    color: var(--code-inline);
 }
 
-.prose-post :not(pre) > code::before,
-.prose-post :not(pre) > code::after {
-  content: none;
+.prose-post a code {
+    color: inherit;
 }
 
 .prose-post pre {
-  @apply rounded-md border px-5.5 py-4.5 text-[0.8em] leading-relaxed;
-  scrollbar-width: thin;
-  scrollbar-color: var(--border) transparent;
+    border-radius: var(--radius-block);
+    padding: 14px 10px;
+    overflow-x: auto;
+    font-size: 12px;
+    line-height: 1.6;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-3) transparent;
 }
 
-.prose-post pre::-webkit-scrollbar {
-  height: 0.5rem;
+.prose-post pre:is([data-language="text"], [data-language="plaintext"]) {
+    font-size: clamp(9px, calc((100cqi - 20px) / 35.4), 12.5px);
 }
 
-.prose-post pre::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-.prose-post pre::-webkit-scrollbar-thumb {
-  @apply rounded-full bg-muted-foreground/30;
-}
-
-/*
- * Shiki draws code with its css-variables theme, so each token takes one of
- * the theme's code roles and code turns dark with the page.
- */
-.prose-post .astro-code {
-  --astro-code-foreground: var(--text-2);
-  --astro-code-background: var(--bg-raised);
-  --astro-code-token-keyword: var(--code-keyword);
-  --astro-code-token-function: var(--code-function);
-  --astro-code-token-parameter: var(--text-2);
-  --astro-code-token-string: var(--code-string);
-  --astro-code-token-string-expression: var(--code-string);
-  --astro-code-token-constant: var(--code-constant);
-  --astro-code-token-comment: var(--code-comment);
-  --astro-code-token-punctuation: var(--text-3);
-  --astro-code-token-link: var(--link);
-}
-
-.prose-post .astro-code :is(span[style*="--astro-code-token-comment"]) {
-  font-style: italic;
+.prose-post .astro-code span[style*="--astro-code-token-comment"] {
+    font-style: italic;
 }
 
 .prose-post blockquote {
-  @apply border-l-2 pl-5 font-normal not-italic;
+    border-left: 2px solid var(--border-3);
+    padding-left: 16px;
+    color: var(--text-3);
 }
 
-.prose-post blockquote p::before,
-.prose-post blockquote p::after {
-  content: none;
+.prose-post blockquote > * + * {
+    margin-top: 16px;
 }
 
-.prose-post img {
-  @apply rounded-md;
+.prose-post :is(img, video) {
+    max-width: 100%;
+    height: auto;
+    border-radius: var(--radius-block);
+}
+
+.prose-post hr {
+    border-top: 1px solid var(--border-2);
+}
+
+.prose-post table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    border-collapse: collapse;
+}
+
+.prose-post :is(th, td) {
+    border: 1px solid var(--border-2);
+    padding: 4px 10px;
+    text-align: left;
+}
+
+@media (min-width: 768px) {
+    .prose-post {
+        font-size: 15px;
+    }
+
+    .prose-post :is(h2, h3, h4) {
+        font-size: 18px;
+    }
+
+    .prose-post :is(h3, h4) {
+        font-size: 16px;
+    }
+
+    .prose-post h2#refs + ul {
+        font-size: 14px;
+    }
+
+    .prose-post pre {
+        padding: 14px 16px;
+        font-size: 12.5px;
+    }
 }

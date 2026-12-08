@@ -1,4 +1,4 @@
-import { Monitor, Moon, Sun } from 'lucide-react';
+import { Contrast, Monitor } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 const modes = ['system', 'light', 'dark'] as const;
@@ -27,15 +27,18 @@ export function ThemeToggle() {
 	return (
 		<Button
 			variant="ghost"
-			size="icon-sm"
+			size="xs"
 			onClick={cycle}
 			aria-label="Change colour theme"
 			title="Change colour theme"
-			className="text-muted-foreground hover:text-foreground"
+			className="gap-1.5 px-0 text-[length:inherit] font-normal md:px-1 text-ink-4 hover:text-ink"
 		>
-			<Monitor className="hidden in-data-[theme=system]:block" />
-			<Sun className="hidden in-data-[theme=light]:block" />
-			<Moon className="hidden in-data-[theme=dark]:block" />
+			<Monitor className="hidden size-3! in-data-[theme=system]:block" />
+			<Contrast className="hidden size-3! rotate-180 in-data-[theme=light]:block" />
+			<Contrast className="hidden size-3! in-data-[theme=dark]:block" />
+			<span className="hidden in-data-[theme=system]:inline">system</span>
+			<span className="hidden in-data-[theme=light]:inline">light</span>
+			<span className="hidden in-data-[theme=dark]:inline">dark</span>
 		</Button>
 	);
 }

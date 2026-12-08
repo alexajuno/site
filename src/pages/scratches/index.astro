@@ -1,0 +1,26 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PostRows from '@/components/PostRows.astro';
+import { getSortedPosts, groupByYear } from '@/lib/posts';
+
+const years = groupByYear(await getSortedPosts());
+---
+
+<Layout
+	title="scratches"
+	description="Writing by alexajuno on software, systems and everything else."
+	file={{ kind: 'scratches' }}
+>
+	<h1 class="text-[22px] leading-tight font-bold text-heading md:text-[26px]">scratches</h1>
+	{
+		years.map(({ year, posts }) => (
+			<section class="mt-5">
+				<h2 class="mb-3 text-xs text-ink-4 md:text-[13px]">
+					<span aria-hidden="true">## </span>
+					{year}
+				</h2>
+				<PostRows posts={posts} />
+			</section>
+		))
+	}
+</Layout>

@@ -1,0 +1,30 @@
+---
+import { formatISODate, type Post } from '@/lib/posts';
+
+interface Props {
+	posts: Post[];
+	roomy?: boolean;
+}
+
+const { posts, roomy = false } = Astro.props;
+---
+
+<ul class:list={['flex flex-col gap-3.5', roomy ? 'md:gap-0.5' : 'md:gap-0']}>
+	{
+		posts.map((post) => (
+			<li>
+				<a
+					href={`/scratches/${post.id}`}
+					class="group flex flex-col gap-0.5 rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-ring md:min-h-7 md:flex-row md:items-baseline md:gap-[21px] md:py-1 md:text-sm"
+				>
+					<time datetime={post.data.pubDate.toISOString()} class="shrink-0 text-[11.5px] text-ink-4 tabular-nums md:text-sm">
+						{formatISODate(post.data.pubDate)}
+					</time>
+					<span class="text-[13.5px] leading-[1.45] text-link underline-offset-3 group-hover:underline md:text-sm">
+						{post.data.title}
+					</span>
+				</a>
+			</li>
+		))
+	}
+</ul>

@@ -1,0 +1,29 @@
+---
+import { Bookmark } from 'lucide-react';
+import { getSortedBookmarks } from '@/lib/bookmarks';
+
+const bookmarks = await getSortedBookmarks();
+---
+
+<div class="flex items-center justify-between pt-[18px] pr-[17px] pb-[11px] pl-[18px] text-[13px] md:pt-[15px] md:text-xs">
+	<h2 class="font-semibold text-heading">Bookmarks</h2>
+	<span class="text-ink-4">{bookmarks.length}</span>
+</div>
+<ul class="flex flex-col gap-1 px-2.5 pb-3">
+	{
+		bookmarks.map(({ url, title, note, host, added, shownDate }) => (
+			<li>
+				<a href={url} target="_blank" rel="noopener" class="flex gap-2 rounded-row p-2 outline-none hover:bg-raised focus-visible:ring-2 focus-visible:ring-ring">
+					<Bookmark className="mt-0.5 size-3.5 shrink-0 text-warning" aria-hidden="true" />
+					<span class="flex min-w-0 flex-col gap-1">
+						<span class="text-[13px] text-ink">{title}</span>
+						<span class="text-[11.5px] text-ink-4">
+							{host} · <time datetime={added.toISOString()}>{shownDate}</time>
+						</span>
+						{note && <span class="text-xs leading-normal text-ink-3 italic">{note}</span>}
+					</span>
+				</a>
+			</li>
+		))
+	}
+</ul>

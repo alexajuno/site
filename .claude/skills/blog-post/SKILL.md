@@ -52,6 +52,6 @@ When the user corrects one spot, apply the correction to the whole post. "Don't 
 
 - Work as `.claude/rules/where-to-work.md` says: on main, with no branch, and uncommitted until the user approves.
 - `bunx astro build` must pass.
-- Serve it with `bunx astro dev --background` and open `http://localhost:4321/blog/<slug>`.
+- Serve it with `bunx astro dev --background` and open `http://localhost:4321/scratches/<slug>`.
 - Before a screenshot, remove the `astro-dev-toolbar` element, which overlaps the page.
 - On approval, make one commit, `add <topic> post` (`.claude/rules/commit-style.md`), then `git push origin main`. Cloudflare Pages builds alexajuno.com from main. Stop the dev server with `bunx astro dev stop`.

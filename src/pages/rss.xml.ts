@@ -12,7 +12,7 @@ export async function GET(context: APIContext) {
 		items: posts.map((post) => ({
 			title: post.data.title,
 			pubDate: post.data.pubDate,
-			link: `/blog/${post.id}`,
+			link: `/scratches/${post.id}`,
 		})),
 		customData: '<language>en-us</language>',
 	});

@@ -2,16 +2,35 @@
 import Layout from '../layouts/Layout.astro';
 ---
 
-<Layout title="404" description="That page does not exist.">
-	<section class="mx-auto max-w-[680px] py-10">
-		<h1 class="font-serif text-[2.125rem] font-semibold text-heading">nothing on the desk here</h1>
-		<p class="mt-4 text-muted-foreground">
-			<span class="font-mono text-date">{Astro.url.pathname}</span> isn't here. It may have moved, or it
-			may never have existed.
-		</p>
-		<p class="mt-8 flex gap-6">
-			<a href="/" class="text-link underline-offset-4 hover:underline">home</a>
-			<a href="/blog" class="text-link underline-offset-4 hover:underline">writing</a>
-		</p>
-	</section>
+<Layout title="404" description="That page does not exist." file={{ kind: 'missing' }}>
+	<p class="text-sm leading-[1.75] wrap-break-word md:text-[15px]">
+		<span class="wrap-anywhere text-ink-4" data-missing-path>/404</span> — file not found
+	</p>
+	<p class="mt-6 flex gap-7 text-sm md:mt-10 md:text-[15px]">
+		<a href="/" class="text-link underline-offset-3 hover:underline">home</a>
+		<a href="/scratches" class="text-link underline-offset-3 hover:underline">scratches</a>
+	</p>
 </Layout>
+
+<script>
+	const segments = location.pathname.split('/').filter(Boolean).map(decodeURIComponent);
+	const set = (selector: string, text: string) => {
+		const element = document.querySelector(selector);
+		if (element) element.textContent = text;
+	};
+
+	set('[data-missing-path]', decodeURIComponent(location.pathname));
+	if (segments.length) {
+		set('[data-missing-name]', segments.at(-1)!);
+		const crumbs = document.querySelector('[data-missing-crumbs]')!;
+		for (const segment of segments) {
+			const separator = document.createElement('span');
+			separator.ariaHidden = 'true';
+			separator.textContent = '›';
+			const label = document.createElement('span');
+			label.className = 'truncate';
+			label.textContent = segment;
+			crumbs.append(separator, label);
+		}
+	}
+</script>
