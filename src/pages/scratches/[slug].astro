@@ -1,7 +1,8 @@
 ---
 import { render } from 'astro:content';
-import Layout from '../../layouts/Layout.astro';
-import { formatDayMonthYear, formatLongDate, getSortedPosts, getYear, type Post } from '@/lib/posts';
+import Layout from '@/layouts/Layout.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import { formatLongDate, getSortedPosts, type Post } from '@/lib/posts';
 
 export async function getStaticPaths() {
 	const posts = await getSortedPosts();
@@ -16,21 +17,11 @@ const { post } = Astro.props;
 const { Content } = await render(post);
 ---
 
-<Layout
-	title={post.data.title}
-	description={`${post.data.title} — written ${formatLongDate(post.data.pubDate)}.`}
-	file={{ kind: 'post', slug: post.id, year: getYear(post.data.pubDate) }}
->
-	<article class="max-w-[640px]">
-		<header class="mb-4">
-			<time datetime={post.data.pubDate.toISOString()} class="block text-xs text-ink-4">
-				{formatDayMonthYear(post.data.pubDate)}
-			</time>
-			<h1 class="mt-4 text-[22px] leading-tight font-bold text-balance text-heading md:text-[26px]">
-				{post.data.title}
-			</h1>
-		</header>
-
+<Layout title={post.data.title} description={`${post.data.title} — written ${formatLongDate(post.data.pubDate)}.`}>
+	<article>
+		<PageHeader title={post.data.title} crumb={{ label: 'post', href: '/' }}>
+			<time datetime={post.data.pubDate.toISOString()} class="mt-6 block text-tertiary">{formatLongDate(post.data.pubDate)}</time>
+		</PageHeader>
 		<div class="prose-post">
 			<Content />
 		</div>

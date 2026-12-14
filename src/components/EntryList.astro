@@ -1,0 +1,24 @@
+---
+/* One row shape for posts, projects and bookmarks. */
+interface Props {
+	entries: { href: string; title: string; detail?: string; meta?: string; external?: boolean }[];
+}
+
+const { entries } = Astro.props;
+---
+
+<ul class="divide-y divide-line">
+	{
+		entries.map(({ href, title, detail, meta, external }) => (
+			<li>
+				<a href={href} target={external ? '_blank' : undefined} rel={external ? 'noopener' : undefined} class="group flex items-baseline justify-between gap-6 py-3.5">
+					<span class="min-w-0">
+						<span class="block text-body font-medium text-primary underline-offset-4 group-hover:underline">{title}</span>
+						{detail && <span class="block text-tertiary">{detail}</span>}
+					</span>
+					{meta && <span class="shrink-0 text-quaternary tabular-nums">{meta}</span>}
+				</a>
+			</li>
+		))
+	}
+</ul>

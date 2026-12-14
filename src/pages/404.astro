@@ -1,36 +1,8 @@
 ---
-import Layout from '../layouts/Layout.astro';
+import Layout from '@/layouts/Layout.astro';
+import PageHeader from '@/components/PageHeader.astro';
 ---
 
-<Layout title="404" description="That page does not exist." file={{ kind: 'missing' }}>
-	<p class="text-sm leading-[1.75] wrap-break-word md:text-[15px]">
-		<span class="wrap-anywhere text-ink-4" data-missing-path>/404</span> — file not found
-	</p>
-	<p class="mt-6 flex gap-7 text-sm md:mt-10 md:text-[15px]">
-		<a href="/" class="text-link underline-offset-3 hover:underline">home</a>
-		<a href="/scratches" class="text-link underline-offset-3 hover:underline">scratches</a>
-	</p>
+<Layout title="404" description="That page does not exist.">
+	<PageHeader title="Page not found" crumb={{ label: 'all posts', href: '/' }} />
 </Layout>
-
-<script>
-	const segments = location.pathname.split('/').filter(Boolean).map(decodeURIComponent);
-	const set = (selector: string, text: string) => {
-		const element = document.querySelector(selector);
-		if (element) element.textContent = text;
-	};
-
-	set('[data-missing-path]', decodeURIComponent(location.pathname));
-	if (segments.length) {
-		set('[data-missing-name]', segments.at(-1)!);
-		const crumbs = document.querySelector('[data-missing-crumbs]')!;
-		for (const segment of segments) {
-			const separator = document.createElement('span');
-			separator.ariaHidden = 'true';
-			separator.textContent = '›';
-			const label = document.createElement('span');
-			label.className = 'truncate';
-			label.textContent = segment;
-			crumbs.append(separator, label);
-		}
-	}
-</script>

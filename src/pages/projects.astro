@@ -1,0 +1,13 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '@/layouts/Layout.astro';
+import EntryList from '@/components/EntryList.astro';
+import PageHeader from '@/components/PageHeader.astro';
+
+const projects = (await getCollection('projects')).map((entry) => entry.data).sort((a, b) => a.order - b.order);
+---
+
+<Layout title="Projects" description="Things alexajuno has built.">
+	<PageHeader title="Projects" />
+	<EntryList entries={projects.map(({ name, url, summary }) => ({ href: url, title: name, detail: summary, external: true }))} />
+</Layout>

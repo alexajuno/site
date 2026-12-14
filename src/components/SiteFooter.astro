@@ -1,0 +1,13 @@
+---
+import ThemeToggle from '@/components/ThemeToggle.astro';
+import { links } from '@/lib/links';
+---
+
+<footer class="border-t border-line">
+	<div class="mx-auto flex max-w-frame items-center justify-between gap-4 px-6 py-6 text-small">
+		<p class="flex gap-5">
+			{links.map(({ label, href }) => <a href={href} class="text-tertiary hover:text-primary">{label}</a>)}
+		</p>
+		<ThemeToggle />
+	</div>
+</footer>

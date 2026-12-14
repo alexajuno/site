@@ -1,0 +1,73 @@
+/* Design tokens. Values read from linear.app (blog post page and root variables).
+   Components use these through Tailwind names and never write a value of their own. */
+@theme inline {
+    --color-*: initial;
+    --color-bg: var(--bg);
+    --color-bg-soft: var(--bg-soft);
+    --color-line: var(--line);
+    --color-primary: var(--text-primary);
+    --color-secondary: var(--text-secondary);
+    --color-tertiary: var(--text-tertiary);
+    --color-quaternary: var(--text-quaternary);
+    --color-accent: var(--accent);
+
+    --font-sans: 'Inter Variable', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+
+    --font-weight-normal: 400;
+    --font-weight-medium: 510;
+    --font-weight-semibold: 590;
+
+    --text-*: initial;
+    --text-small: 13px;
+    --text-small--line-height: 1.5;
+    --text-meta: 15px;
+    --text-meta--line-height: 24px;
+    --text-meta--letter-spacing: -0.165px;
+    --text-body: 17px;
+    --text-body--line-height: 27.2px;
+    --text-heading: 24px;
+    --text-heading--line-height: 1.33;
+    --text-heading--letter-spacing: -0.288px;
+    --text-title: 32px;
+    --text-title--line-height: 1.125;
+    --text-title--letter-spacing: -0.7px;
+    --text-display: 48px;
+    --text-display--line-height: 1;
+    --text-display--letter-spacing: -1.056px;
+
+    --container-column: 624px;
+    --container-frame: 1024px;
+    --radius-block: 8px;
+}
+
+:root {
+    --bg: #ffffff;
+    --bg-soft: #f9f8f9;
+    --line: #e9e8ea;
+    --text-primary: #282a30;
+    --text-secondary: #3c4149;
+    --text-tertiary: #6f6e77;
+    --text-quaternary: #86848d;
+    --accent: #7170ff;
+
+    --code-keyword: #8250df;
+    --code-function: #0550ae;
+    --code-string: #116329;
+    --code-constant: #953800;
+}
+
+.dark {
+    --bg: #08090a;
+    --bg-soft: #0f1011;
+    --line: #23252a;
+    --text-primary: #f7f8f8;
+    --text-secondary: #d0d6e0;
+    --text-tertiary: #8a8f98;
+    --text-quaternary: #62666d;
+
+    --code-keyword: #c4a7ff;
+    --code-function: #828fff;
+    --code-string: #7ec699;
+    --code-constant: #e5a66b;
+}

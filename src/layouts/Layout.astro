@@ -1,56 +1,18 @@
 ---
-import { Bookmark, Folder, Menu, Search } from 'lucide-react';
-import '../styles/global.css';
-import BookmarkList from '@/components/BookmarkList.astro';
-import { ProjectTree, type OpenFile } from '@/components/ProjectTree';
-import { SearchEverywhere } from '@/components/SearchEverywhere';
-import { ThemeToggle } from '@/components/ThemeToggle';
-import { Button } from '@/components/ui/button';
-import { links } from '@/lib/links';
-import { getSortedPosts, groupByYear } from '@/lib/posts';
+import '@/styles/global.css';
+import SiteFooter from '@/components/SiteFooter.astro';
+import SiteHeader from '@/components/SiteHeader.astro';
 
 interface Props {
 	title?: string;
 	description?: string;
-	file: OpenFile;
-	view?: 'project' | 'bookmarks';
 }
 
-const {
-	title = 'alexajuno',
-	description = "giao's little digital garden",
-	file,
-	view = 'project',
-} = Astro.props;
+const { title = 'alexajuno', description = "giao's little digital garden" } = Astro.props;
 
 const siteTitle = 'alexajuno';
 const pageTitle = title === siteTitle ? siteTitle : `${title} — ${siteTitle}`;
 const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url).href;
-
-const years = groupByYear(await getSortedPosts()).map(({ year, posts }) => ({
-	year,
-	slugs: posts.map((post) => post.id),
-}));
-
-const openName =
-	file.kind === 'post' ? `${file.slug}.md` : file.kind === 'scratches' ? 'scratches' : null;
-const missing = file.kind === 'missing';
-
-const crumbs: { label: string; href?: string }[] = [{ label: siteTitle, href: '/' }];
-if (view === 'bookmarks') crumbs.push({ label: 'bookmarks' });
-else if (file.kind === 'readme') crumbs.push({ label: 'README.md' });
-else if (file.kind === 'scratches') crumbs.push({ label: 'scratches' });
-else if (file.kind === 'post') crumbs.push({ label: 'scratches', href: '/scratches' }, { label: `${file.slug}.md` });
-
-const switches = [
-	{ id: 'project', label: 'Project', Icon: Folder },
-	{ id: 'bookmarks', label: 'Bookmarks', Icon: Bookmark },
-];
-const switchClass =
-	'size-[30px] rounded-row text-ink-3 aria-pressed:bg-active aria-pressed:text-heading aria-pressed:hover:bg-active';
-const tab = 'relative flex h-10 items-center gap-2 px-3.5 text-[13px]';
-const activeTab = `${tab} text-heading after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:bg-brand`;
-const topButton = 'size-8 rounded-row text-ink-3 aria-expanded:bg-active aria-expanded:text-heading';
 ---
 
 <!doctype html>
@@ -72,8 +34,8 @@ const topButton = 'size-8 rounded-row text-ink-3 aria-expanded:bg-active aria-ex
 		<meta property="og:description" content={description} />
 		<meta property="og:url" content={canonical} />
 		<meta name="twitter:card" content="summary" />
-		<meta name="theme-color" content="#e9eaee" media="(prefers-color-scheme: light)" />
-		<meta name="theme-color" content="#26282c" media="(prefers-color-scheme: dark)" />
+		<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+		<meta name="theme-color" content="#08090a" media="(prefers-color-scheme: dark)" />
 		{/*
 		 * The theme follows the device until the visitor picks light or dark with
 		 * the toggle, which is stored. `data-theme` holds the mode ("system" when
@@ -92,162 +54,14 @@ const topButton = 'size-8 rounded-row text-ink-3 aria-expanded:bg-active aria-ex
 			};
 			apply();
 			media.addEventListener('change', apply);
+			addEventListener('themechange', apply);
 		</script>
 	</head>
-	<body>
-		<div
-			class="ide group/ide flex min-h-dvh flex-col md:grid md:h-dvh md:min-h-0 md:grid-cols-[46px_clamp(220px,23vw,330px)_minmax(0,1fr)] md:grid-rows-[minmax(0,1fr)_36px] md:overflow-hidden md:pt-1.5 md:pr-1.5"
-			data-view={view}
-			data-menu="closed"
-		>
-			<header class="sticky top-0 z-30 flex h-[52px] shrink-0 items-center gap-3 bg-app px-2.5 md:hidden">
-				<Button variant="ghost" size="icon" className={topButton} data-menu-toggle aria-label="Menu" aria-expanded="false" aria-controls="side">
-					<Menu />
-				</Button>
-				<a href="/" class="text-sm font-bold text-heading">{siteTitle}</a>
-				<Button variant="ghost" size="icon" className={`${topButton} ml-auto`} data-open-search aria-label="Search Everywhere">
-					<Search />
-				</Button>
-			</header>
-
-			<div class="hidden flex-col items-center gap-1.5 pt-1.5 md:flex">
-				{
-					switches.map(({ id, label, Icon }) => (
-						<Button variant="ghost" size="icon" className={switchClass} data-view-switch={id} aria-pressed={view === id ? 'true' : 'false'} aria-label={label} title={label}>
-							<Icon />
-						</Button>
-					))
-				}
-			</div>
-
-			<div class="fixed inset-x-0 top-[52px] bottom-9 z-20 hidden bg-(--scrim) group-data-[menu=open]/ide:block md:hidden!" data-menu-close></div>
-
-			<aside
-				id="side"
-				class="fixed top-[52px] bottom-9 left-1.5 z-30 hidden w-[min(330px,calc(100vw-60px))] min-h-0 flex-col overflow-hidden rounded-panel bg-panel group-data-[menu=open]/ide:flex md:static md:z-auto md:flex md:w-auto"
-			>
-				<div class="flex shrink-0 gap-1.5 border-b border-line px-3.5 py-2.5 md:hidden">
-					{
-						switches.map(({ id, label, Icon }) => (
-							<Button variant="ghost" size="icon" className={switchClass} data-view-switch={id} aria-pressed={view === id ? 'true' : 'false'} aria-label={label}>
-								<Icon />
-							</Button>
-						))
-					}
-				</div>
-
-				<div class="min-h-0 flex-1 overflow-y-auto group-data-[view=bookmarks]/ide:hidden">
-					<a href="/" class="hidden px-[18px] pt-[15px] pb-[13px] text-sm font-bold text-heading md:block">{siteTitle}</a>
-					<div class="px-2.5 pt-2.5 pb-3 md:pt-0">
-						<ProjectTree client:load years={years} file={file} />
-					</div>
-				</div>
-
-				<div class="hidden min-h-0 flex-1 overflow-y-auto group-data-[view=bookmarks]/ide:block">
-					<BookmarkList />
-				</div>
-
-				<p class="flex shrink-0 gap-5 border-t border-line px-5 py-3.5 text-xs text-ink-3 md:hidden">
-					{links.map(({ label, href }) => <a href={href}>{label}</a>)}
-				</p>
-			</aside>
-
-			<div class="editor mx-1.5 flex min-w-0 flex-1 flex-col rounded-panel bg-panel md:mr-0 md:ml-1.5 md:min-h-0 md:overflow-hidden">
-				<div class:list={['h-[41px] shrink-0 items-start border-b border-line pr-2 pl-1 md:h-[41px] md:pl-2', view === 'bookmarks' ? 'hidden md:flex' : 'flex']}>
-					<div class="flex min-w-0 flex-1 overflow-hidden">
-						{
-							openName || missing ? (
-								<>
-									<a href="/" class={`${tab} shrink-0 text-ink-4 hover:text-ink`}>README.md</a>
-									<span class={`${activeTab} min-w-0`}>
-										<span class="truncate" data-missing-name={missing ? '' : undefined}>{openName ?? '404'}</span>
-										<a href="/" class="shrink-0 text-ink-4 hover:text-ink" aria-label="Close tab">×</a>
-									</span>
-								</>
-							) : (
-								<span class={activeTab}>
-									README.md
-									<span class="text-ink-4" aria-hidden="true">×</span>
-								</span>
-							)
-						}
-					</div>
-					<Button variant="outline" className="mt-1.5 hidden h-7 gap-2 rounded-row border-line-2 bg-transparent pr-1 pl-[9px] text-xs font-normal text-ink-3 md:flex dark:border-line-2 dark:bg-transparent aria-expanded:bg-active dark:aria-expanded:bg-active" data-open-search aria-label="Search Everywhere">
-						<Search className="size-3.5!" />
-						Search
-						<kbd class="flex h-[18px] items-center rounded-sm bg-raised px-1 text-[13px] text-ink-2">⇧⇧</kbd>
-					</Button>
-				</div>
-
-				<main class="flex-1 px-4 pt-5 pb-8 outline-none md:min-h-0 md:overflow-y-auto md:px-8 md:pt-[43px] lg:px-16" tabindex="-1">
-					<slot />
-				</main>
-			</div>
-
-			<footer class="sticky bottom-0 z-30 flex h-9 shrink-0 items-center justify-between gap-2 bg-app px-3.5 text-[11px] text-ink-4 md:static md:col-span-3 md:-mr-1.5 md:px-4 md:text-xs">
-				<nav aria-label="Breadcrumb" class="flex min-w-0 items-center gap-1.5 whitespace-nowrap md:gap-[7px]" data-missing-crumbs={missing ? '' : undefined}>
-					{
-						crumbs.map(({ label, href }, index) => {
-							const middle = index > 0 && index < crumbs.length - 1;
-							const last = index === crumbs.length - 1;
-							return (
-								<>
-									{index > 0 && <span aria-hidden="true">›</span>}
-									{middle && <span class="md:hidden" aria-hidden="true">…</span>}
-									{href && !last ? (
-										<a href={href} class:list={['hover:text-ink', middle && 'hidden md:inline']}>{label}</a>
-									) : (
-										<span class="truncate">{label}</span>
-									)}
-								</>
-							);
-						})
-					}
-				</nav>
-				<div class="flex shrink-0 items-center gap-[18px]">
-					{links.map(({ label, href }) => <a href={href} class="hidden hover:text-ink md:inline">{label}</a>)}
-					<ThemeToggle client:load />
-				</div>
-			</footer>
-		</div>
-
-		<SearchEverywhere client:load />
-
-		<script>
-			const ide = document.querySelector<HTMLElement>('.ide')!;
-			const editor = ide.querySelector<HTMLElement>('.editor')!;
-			const main = editor.querySelector<HTMLElement>('main')!;
-			const toggle = ide.querySelector<HTMLElement>('[data-menu-toggle]')!;
-			const switches = ide.querySelectorAll<HTMLElement>('[data-view-switch]');
-			const desktop = matchMedia('(min-width: 768px)');
-
-			function setMenu(open: boolean) {
-				ide.dataset.menu = open ? 'open' : 'closed';
-				toggle.setAttribute('aria-expanded', String(open));
-				editor.inert = open;
-				document.documentElement.style.overflow = open ? 'hidden' : '';
-			}
-
-			for (const button of switches) {
-				button.addEventListener('click', () => {
-					ide.dataset.view = button.dataset.viewSwitch;
-					for (const other of switches) {
-						other.setAttribute('aria-pressed', String(other.dataset.viewSwitch === ide.dataset.view));
-					}
-				});
-			}
-
-			toggle.addEventListener('click', () => setMenu(ide.dataset.menu !== 'open'));
-			ide.querySelector('[data-menu-close]')!.addEventListener('click', () => setMenu(false));
-			document.addEventListener('keydown', (event) => {
-				if (event.key !== 'Escape' || ide.dataset.menu !== 'open') return;
-				setMenu(false);
-				toggle.focus();
-			});
-			desktop.addEventListener('change', () => setMenu(false));
-			addEventListener('pagehide', () => setMenu(false));
-
-			if (desktop.matches && !location.hash) main.focus({ preventScroll: true });
-		</script>
+	<body class="flex min-h-dvh flex-col">
+		<SiteHeader />
+		<main class="mx-auto w-full max-w-[calc(var(--container-column)+3rem)] flex-1 px-6 pt-16 pb-24 md:pt-20">
+			<slot />
+		</main>
+		<SiteFooter />
 	</body>
 </html>

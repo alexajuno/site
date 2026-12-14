@@ -26,4 +26,17 @@ const bookmarks = defineCollection({
 	}),
 });
 
-export const collections = { blog, bookmarks };
+const projects = defineCollection({
+	loader: file('src/content/projects.yaml', {
+		parser: (text) =>
+			Object.fromEntries((load(text) as { name: string }[]).map((p) => [p.name, p])),
+	}),
+	schema: z.object({
+		name: z.string(),
+		url: z.url(),
+		summary: z.string(),
+		order: z.number(),
+	}),
+});
+
+export const collections = { blog, bookmarks, projects };

@@ -1,0 +1,14 @@
+---
+interface Props {
+	title: string;
+	crumb?: { label: string; href: string };
+}
+
+const { title, crumb } = Astro.props;
+---
+
+<header class="mb-14 text-center">
+	{crumb && <a href={crumb.href} class="mb-3 inline-block text-small font-medium text-tertiary hover:text-primary">{crumb.label}</a>}
+	<h1 class="text-title font-semibold text-balance text-primary md:text-display">{title}</h1>
+	<slot />
+</header>

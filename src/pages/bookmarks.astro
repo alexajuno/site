@@ -1,17 +1,13 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import BookmarkList from '@/components/BookmarkList.astro';
-import Readme from '@/components/Readme.astro';
+import Layout from '@/layouts/Layout.astro';
+import EntryList from '@/components/EntryList.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import { getSortedBookmarks } from '@/lib/bookmarks';
+
+const bookmarks = await getSortedBookmarks();
 ---
 
-<Layout
-	title="Bookmarks"
-	description="Engineering links alexajuno found worth keeping."
-	file={{ kind: 'readme' }}
-	view="bookmarks"
->
-	<Readme class="hidden md:block" />
-	<div class="-mx-4 -mt-5 md:hidden">
-		<BookmarkList />
-	</div>
+<Layout title="Bookmarks" description="Engineering links alexajuno found worth keeping.">
+	<PageHeader title="Bookmarks" />
+	<EntryList entries={bookmarks.map(({ url, title, note, host, shownDate }) => ({ href: url, title, detail: note ?? host, meta: shownDate, external: true }))} />
 </Layout>

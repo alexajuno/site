@@ -1,0 +1,23 @@
+---
+const path = Astro.url.pathname;
+const nav = [
+	{ label: 'post', href: '/', current: path === '/' || path.startsWith('/scratches') },
+	{ label: 'projects', href: '/projects', current: path.startsWith('/projects') },
+	{ label: 'bookmarks', href: '/bookmarks', current: path.startsWith('/bookmarks') },
+];
+---
+
+<header class="border-b border-line">
+	<div class="mx-auto flex h-[72px] max-w-frame items-center justify-between gap-4 px-6">
+		<a href="/" class="text-body font-semibold text-primary">alexajuno</a>
+		<nav class="flex items-center gap-6 text-small">
+			{
+				nav.map(({ label, href, current }) => (
+					<a href={href} aria-current={current ? 'page' : undefined} class="text-tertiary hover:text-primary aria-[current=page]:text-primary">
+						{label}
+					</a>
+				))
+			}
+		</nav>
+	</div>
+</header>
