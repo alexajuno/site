@@ -1,3 +1,0 @@
-/blog /scratches 301
-/blog/ /scratches 301
-/blog/* /scratches/:splat 301

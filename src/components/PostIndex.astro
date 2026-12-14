@@ -12,7 +12,7 @@ const years = groupByYear(await getSortedPosts());
 <Timeline
 	groups={years.map(({ year, posts }) => ({
 		label: year,
-		entries: posts.map((post) => ({ href: `/scratches/${post.id}`, title: post.data.title, meta: formatDayMonth(post.data.pubDate) })),
+		entries: posts.map((post) => ({ href: `/blog/${post.id}`, title: post.data.title, meta: formatDayMonth(post.data.pubDate) })),
 	}))}
 />
 

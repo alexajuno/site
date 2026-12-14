@@ -4,7 +4,7 @@ import ThemeToggle from '@/components/ThemeToggle.astro';
 
 const path = Astro.url.pathname;
 const nav: { label: string; href: string; icon: IconName; current: boolean }[] = [
-	{ label: 'blog', href: '/', icon: 'pencil', current: path === '/' || path.startsWith('/scratches') },
+	{ label: 'blog', href: '/', icon: 'pencil', current: path === '/' || path.startsWith('/blog') },
 	{ label: 'projects', href: '/projects', icon: 'folder', current: path.startsWith('/projects') },
 	{ label: 'bookmarks', href: '/bookmarks', icon: 'bookmark', current: path.startsWith('/bookmarks') },
 ];
