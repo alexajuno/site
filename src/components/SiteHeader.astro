@@ -1,7 +1,7 @@
 ---
 const path = Astro.url.pathname;
 const nav = [
-	{ label: 'post', href: '/', current: path === '/' || path.startsWith('/scratches') },
+	{ label: 'blog', href: '/', current: path === '/' || path.startsWith('/scratches') },
 	{ label: 'projects', href: '/projects', current: path.startsWith('/projects') },
 	{ label: 'bookmarks', href: '/bookmarks', current: path.startsWith('/bookmarks') },
 ];
