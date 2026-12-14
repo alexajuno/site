@@ -33,7 +33,7 @@ const projects = defineCollection({
 	}),
 	schema: z.object({
 		name: z.string(),
-		url: z.url(),
+		url: z.url().optional(),
 		summary: z.string(),
 		order: z.number(),
 	}),

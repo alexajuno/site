@@ -1,21 +1,16 @@
-# Listed in `order`. `summary` is one line under the name.
-- name: desk
-  order: 1
-  url: https://github.com/alexajuno/desk
-  summary: work with AI agents without losing track of what they're doing.
+# Listed in `order`. `summary` is one line under the name. Leave `url` out for a private repo.
 - name: pool
-  order: 2
+  order: 1
   url: https://github.com/alexajuno/pool
   summary: runs repos' checks for many coding sessions at once on one machine.
+- name: desk
+  order: 2
+  url: https://github.com/alexajuno/desk
+  summary: work with AI agents without losing track of what they're doing.
 - name: phileas
   order: 3
   url: https://github.com/alexajuno/phileas
   summary: a local memory layer for AI, read and written through MCP.
-- name: pokerithm
+- name: genshin-calc
   order: 4
-  url: https://github.com/alexajuno/pokerithm
-  summary: poker hand evaluation, equity calculator and decision engine for the terminal.
-- name: bridz-mcp
-  order: 5
-  url: https://github.com/alexajuno/bridz-mcp
-  summary: MCP server for the Bridz feedback platform API.
+  summary: genshin account dashboard and planner on gcsim.
