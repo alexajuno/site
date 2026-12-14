@@ -1,0 +1,54 @@
+---
+import Icon, { type IconName } from '@/components/Icon.astro';
+
+interface Props {
+	name: string;
+	summary: string;
+	url?: string;
+}
+
+const { name, summary, url } = Astro.props;
+const link = url ? new URL(url) : undefined;
+const where: { icon: IconName; label: string } = !link
+	? { icon: 'lock', label: 'private' }
+	: link.host === 'github.com'
+		? { icon: 'github', label: link.pathname.slice(1) }
+		: { icon: 'link', label: link.host.replace(/^www\./, '') };
+const Card = url ? 'a' : 'div';
+---
+
+<Card href={url} target={url ? '_blank' : undefined} rel={url ? 'noopener' : undefined} class:list={['card', url && 'link']}>
+	<span class="name">{name}</span>
+	<span class="summary">{summary}</span>
+	<span class="where">
+		<Icon name={where.icon} size={14} />
+		{where.label}
+	</span>
+</Card>
+
+<style>
+	.card {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-4);
+		padding: var(--space-16);
+		border-radius: var(--radius-card);
+		background: var(--bg-card);
+		box-shadow: var(--shadow-card);
+		transition: background var(--duration-quick);
+	}
+	.card.link:hover { background: var(--bg-hover); }
+	.name { font-size: var(--font-size-lg); font-weight: var(--weight-semibold); color: var(--text-1); }
+	.summary { flex: 1; font-size: var(--font-size-md); color: var(--text-2); text-wrap: pretty; }
+	.where {
+		display: flex;
+		align-items: center;
+		gap: var(--space-6);
+		margin-top: var(--space-12);
+		font-size: var(--font-size-sm);
+		color: var(--text-3);
+		transition: color var(--duration-quick);
+	}
+	.where :global(svg) { flex: none; translate: 0 -1px; }
+	.card.link:hover .where { color: var(--text-1); }
+</style>

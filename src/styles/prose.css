@@ -1,36 +1,35 @@
-/* Markdown content of a post. */
 .prose-post {
     container-type: inline-size;
     overflow-wrap: break-word;
-    color: var(--color-secondary);
-    font-size: var(--text-body);
-    line-height: var(--text-body--line-height);
+    color: var(--text-2);
+    font-size: var(--font-size-read);
+    line-height: 1.7;
 
-    & > * + * { margin-top: 16px; }
+    & > * + * { margin-top: 1.1em; }
 
     & :is(h2, h3, h4) {
-        color: var(--color-primary);
-        font-weight: var(--font-weight-semibold);
-        font-size: var(--text-heading);
-        line-height: var(--text-heading--line-height);
-        letter-spacing: var(--text-heading--letter-spacing);
-        margin-top: 56px;
-        scroll-margin-top: 16px;
+        color: var(--text-1);
+        font-weight: var(--weight-semibold);
+        font-size: var(--font-size-read-h2);
+        line-height: 1.35;
+        letter-spacing: -0.2px;
+        margin-top: 2em;
+        scroll-margin-top: var(--space-16);
     }
-    & :is(h3, h4) { font-size: 20px; margin-top: 32px; }
-    & strong { color: var(--color-primary); font-weight: var(--font-weight-semibold); }
-    & a { color: var(--color-primary); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--color-quaternary); }
+    & :is(h3, h4) { font-size: var(--font-size-read-h3); margin-top: 1.6em; }
+    & strong { color: var(--text-1); font-weight: var(--weight-semibold); }
+    & a { color: var(--link); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: color-mix(in srgb, var(--link) 40%, transparent); }
     & a:hover { text-decoration-color: currentColor; }
-    & ul { list-style: disc; padding-left: 24px; }
-    & ol { list-style: decimal; padding-left: 24px; }
-    & li + li, & li > * + * { margin-top: 8px; }
-    & blockquote { border-left: 3px solid var(--color-line); padding-left: 20px; font-style: italic; }
-    & blockquote > * + * { margin-top: 16px; }
-    & :not(pre) > code { background: var(--color-bg-soft); border: 1px solid var(--color-line); border-radius: 4px; padding: 1px 4px; font-size: 0.85em; }
-    & pre { border: 1px solid var(--color-line); border-radius: var(--radius-block); padding: 14px 16px; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+    & ul { list-style: disc; padding-left: var(--space-24); }
+    & ol { list-style: decimal; padding-left: var(--space-24); }
+    & li + li, & li > * + * { margin-top: var(--space-6); }
+    & blockquote { background: var(--bg-raised); border-left: 3px solid var(--accent); padding: var(--space-8) var(--space-16); border-radius: 0 var(--radius-field) var(--radius-field) 0; }
+    & blockquote > * + * { margin-top: var(--space-12); }
+    & :not(pre) > code { background: var(--bg-active); border-radius: var(--radius-mark); padding: 1px 5px; font-size: 0.85em; color: var(--text-1); }
+    & pre { border: 1px solid var(--border-2); border-radius: var(--radius-field); padding: var(--space-12) var(--space-16); overflow-x: auto; font-size: var(--font-size-sm); line-height: 1.6; }
     & pre:is([data-language='text'], [data-language='plaintext']) { font-size: clamp(9px, calc((100cqi - 34px) / 35.4), 13px); }
-    & :is(img, video) { max-width: 100%; height: auto; border-radius: var(--radius-block); }
-    & hr { border-top: 1px solid var(--color-line); }
-    & table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; font-size: var(--text-meta); }
-    & :is(th, td) { border: 1px solid var(--color-line); padding: 4px 10px; text-align: left; }
+    & :is(img, video) { max-width: 100%; height: auto; border-radius: var(--radius-field); }
+    & hr { border: 0; border-top: 1px solid var(--border-2); }
+    & table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; font-size: var(--font-size-md); }
+    & :is(th, td) { border: 1px solid var(--border-3); padding: var(--space-4) var(--space-8); text-align: left; }
 }

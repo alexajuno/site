@@ -1,21 +1,21 @@
 ---
-import EntryList from '@/components/EntryList.astro';
+import Timeline from '@/components/Timeline.astro';
 import { formatDayMonth, getSortedPosts, groupByYear } from '@/lib/posts';
 
 const years = groupByYear(await getSortedPosts());
 ---
 
-<p class="text-body text-secondary">
+<p class="intro">
 	hi, i'm a software developer. i spend most of my time with the computer and let the curiosity lead.
 </p>
 
-{
-	years.map(({ year, posts }) => (
-		<section class="mt-14">
-			<h2 class="border-b border-line pb-2 text-small font-medium text-tertiary">{year}</h2>
-			<EntryList
-				entries={posts.map((post) => ({ href: `/scratches/${post.id}`, title: post.data.title, meta: formatDayMonth(post.data.pubDate) }))}
-			/>
-		</section>
-	))
-}
+<Timeline
+	groups={years.map(({ year, posts }) => ({
+		label: year,
+		entries: posts.map((post) => ({ href: `/scratches/${post.id}`, title: post.data.title, meta: formatDayMonth(post.data.pubDate) })),
+	}))}
+/>
+
+<style>
+	.intro { margin-bottom: var(--space-48); font-size: var(--font-size-lg); line-height: 1.65; color: var(--text-2); max-width: 560px; }
+</style>

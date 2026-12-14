@@ -61,7 +61,3 @@ export function formatDayMonth(date: Date): string {
 	const part = (type: Intl.DateTimeFormatPartTypes) => parts.find((p) => p.type === type)!.value;
 	return `${part('day')} ${part('month')}`;
 }
-
-export function formatDayMonthYear(date: Date): string {
-	return `${formatDayMonth(date)} ${getYear(date)}`;
-}

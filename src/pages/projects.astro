@@ -1,13 +1,24 @@
 ---
 import { getCollection } from 'astro:content';
 import Layout from '@/layouts/Layout.astro';
-import EntryList from '@/components/EntryList.astro';
-import PageHeader from '@/components/PageHeader.astro';
+import ProjectCard from '@/components/ProjectCard.astro';
 
 const projects = (await getCollection('projects')).map((entry) => entry.data).sort((a, b) => a.order - b.order);
 ---
 
 <Layout title="Projects" description="Things alexajuno has built.">
-	<PageHeader title="Projects" />
-	<EntryList entries={projects.map(({ name, url, summary }) => ({ href: url, title: name, detail: summary, external: true }))} />
+	<div class="grid">
+		{projects.map(({ name, url, summary }) => <ProjectCard name={name} summary={summary} url={url} />)}
+	</div>
 </Layout>
+
+<style>
+	.grid {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: var(--space-12);
+	}
+	@media (max-width: 560px) {
+		.grid { grid-template-columns: minmax(0, 1fr); }
+	}
+</style>

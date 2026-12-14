@@ -1,18 +1,29 @@
 ---
-import Dark from '@/assets/icons/dark.svg';
-import Light from '@/assets/icons/light.svg';
-import System from '@/assets/icons/system.svg';
+import Icon from '@/components/Icon.astro';
 ---
 
-{/* Cycles system, light, dark. The layout's inline script applies the stored choice. */}
-<button type="button" data-theme-toggle aria-label="Change colour theme" title="Change colour theme" class="flex cursor-pointer items-center gap-1.5 text-tertiary hover:text-primary">
-	<System width="14" height="14" class="hidden in-data-[theme=system]:block" />
-	<Light width="14" height="14" class="hidden in-data-[theme=light]:block" />
-	<Dark width="14" height="14" class="hidden in-data-[theme=dark]:block" />
-	<span class="hidden in-data-[theme=system]:inline">system</span>
-	<span class="hidden in-data-[theme=light]:inline">light</span>
-	<span class="hidden in-data-[theme=dark]:inline">dark</span>
+<button type="button" data-theme-toggle aria-label="Change colour theme" title="Change colour theme" class="toggle">
+	<Icon name="system" class="system" />
+	<Icon name="light" class="light" />
+	<Icon name="dark" class="dark-icon" />
 </button>
+
+<style>
+	.toggle {
+		display: grid;
+		place-items: center;
+		width: var(--control-md);
+		height: var(--control-md);
+		border-radius: var(--radius-control);
+		color: var(--text-3);
+		transition: background var(--duration-quick), color var(--duration-quick);
+	}
+	.toggle:hover { background: var(--bg-hover); color: var(--text-1); }
+	.toggle :global(svg) { display: none; }
+	:global(html[data-theme='system']) .toggle :global(.system),
+	:global(html[data-theme='light']) .toggle :global(.light),
+	:global(html[data-theme='dark']) .toggle :global(.dark-icon) { display: block; }
+</style>
 
 <script>
 	const modes = ['system', 'light', 'dark'];

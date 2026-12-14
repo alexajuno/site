@@ -1,27 +1,88 @@
 ---
-/* One row shape for posts, projects and bookmarks. */
+import Icon, { type IconName } from '@/components/Icon.astro';
+
+export type Entry = {
+	href?: string;
+	title: string;
+	detail?: string;
+	meta?: string;
+	external?: boolean;
+	favicon?: string;
+	icon?: IconName;
+	mark?: IconName;
+};
+
 interface Props {
-	entries: { href?: string; title: string; detail?: string; meta?: string; external?: boolean }[];
+	entries: Entry[];
+	tree?: boolean;
 }
 
-const { entries } = Astro.props;
+const { entries, tree } = Astro.props;
 ---
 
-<ul class="divide-y divide-line">
+<ul class:list={['list', tree && 'tree']}>
 	{
-		entries.map(({ href, title, detail, meta, external }) => {
+		entries.map(({ href, title, detail, meta, external, favicon, icon, mark }) => {
 			const Row = href ? 'a' : 'div';
 			return (
 				<li>
-					<Row href={href} target={external && href ? '_blank' : undefined} rel={external && href ? 'noopener' : undefined} class="group flex items-baseline justify-between gap-6 py-3.5">
-						<span class="min-w-0">
-							<span class:list={['block text-body font-medium text-primary underline-offset-4', href && 'group-hover:underline']}>{title}</span>
-							{detail && <span class="block text-tertiary">{detail}</span>}
+					<Row href={href} target={external && href ? '_blank' : undefined} rel={external && href ? 'noopener' : undefined} class:list={['row', detail && 'tall', href && 'link']}>
+						{favicon && <img class="lead favicon" src={favicon} width="16" height="16" alt="" loading="lazy" />}
+						{icon && <Icon name={icon} class="lead" />}
+						<span class="text">
+							<span class="title">{title}</span>
+							{detail && <span class="detail">{detail}</span>}
 						</span>
-						{meta && <span class="shrink-0 text-quaternary tabular-nums">{meta}</span>}
+						{meta && <span class="meta">{meta}</span>}
+						{mark && <Icon name={mark} class="mark" />}
 					</Row>
 				</li>
 			);
 		})
 	}
 </ul>
+
+<style>
+	.list { list-style: none; margin: 0 calc(-1 * var(--space-12)); }
+	.tree li { position: relative; }
+	.tree li::before {
+		content: '';
+		position: absolute;
+		top: 0;
+		bottom: 0;
+		left: var(--space-16);
+		width: 1px;
+		background: var(--tree-line);
+	}
+	.tree li:last-child::before { bottom: calc(50% + 6px); }
+	.tree li::after {
+		content: '';
+		position: absolute;
+		top: calc(50% - 8px);
+		left: var(--space-16);
+		width: 10px;
+		height: 9px;
+		background: var(--tree-line);
+		mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 9'%3E%3Cpath d='M0 0h1v1c0 2.5 2.212 3.546 2.212 3.546L9.737 8.06c.568.306.094 1.186-.474.88l-6.48-3.488S0 4 0 1V0Z'/%3E%3C/svg%3E") no-repeat;
+	}
+	.tree .row { padding-left: var(--space-32); }
+	.row {
+		display: flex;
+		align-items: center;
+		gap: var(--space-12);
+		min-height: var(--row);
+		padding: var(--space-6) var(--space-12);
+		border-radius: var(--radius-control);
+		transition: background var(--duration-quick);
+	}
+	.row.tall { min-height: 56px; }
+	.row.link:hover { background: var(--bg-hover); }
+	.row :global(.lead) { color: var(--text-3); }
+	.favicon { border-radius: var(--radius-mark); }
+	.text { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+	.title { font-size: var(--font-size-lg); font-weight: var(--weight-medium); color: var(--text-1); }
+	.detail { font-size: var(--font-size-sm); color: var(--text-3); }
+	.meta { flex: none; font-size: var(--font-size-sm); color: var(--text-3); font-variant-numeric: tabular-nums; }
+	.row :global(.mark) { color: var(--text-4); transition: color var(--duration-quick); }
+	.row.link:hover :global(.mark) { color: var(--text-1); }
+</style>

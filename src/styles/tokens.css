@@ -1,56 +1,29 @@
-/* Design tokens. Values read from linear.app (blog post page and root variables).
-   Components use these through Tailwind names and never write a value of their own. */
-@theme inline {
-    --color-*: initial;
-    --color-bg: var(--bg);
-    --color-bg-soft: var(--bg-soft);
-    --color-line: var(--line);
-    --color-primary: var(--text-primary);
-    --color-secondary: var(--text-secondary);
-    --color-tertiary: var(--text-tertiary);
-    --color-quaternary: var(--text-quaternary);
-    --color-accent: var(--accent);
-
-    --font-sans: 'Inter Variable', system-ui, sans-serif;
-    --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
-
-    --font-weight-normal: 400;
-    --font-weight-medium: 510;
-    --font-weight-semibold: 590;
-
-    --text-*: initial;
-    --text-small: 13px;
-    --text-small--line-height: 1.5;
-    --text-meta: 15px;
-    --text-meta--line-height: 24px;
-    --text-meta--letter-spacing: -0.165px;
-    --text-body: 17px;
-    --text-body--line-height: 27.2px;
-    --text-heading: 24px;
-    --text-heading--line-height: 1.33;
-    --text-heading--letter-spacing: -0.288px;
-    --text-title: 32px;
-    --text-title--line-height: 1.125;
-    --text-title--letter-spacing: -0.7px;
-    --text-display: 48px;
-    --text-display--line-height: 1;
-    --text-display--letter-spacing: -1.056px;
-
-    --container-column: 624px;
-    --container-frame: 1024px;
-    --radius-block: 8px;
-}
-
 :root {
-    --bg: #ffffff;
-    --bg-soft: #f9f8f9;
-    --line: #e9e8ea;
-    --text-primary: #282a30;
-    --text-secondary: #3c4149;
-    --text-tertiary: #6f6e77;
-    --text-quaternary: #86848d;
-    --accent: #7170ff;
-
+    --bg-app: lch(94.44% 0.5 282);
+    --bg-panel: lch(97.94% 0.5 282);
+    --bg-raised: lch(94.44% 0.5 282);
+    --bg-hover: lch(92.94% 0.5 282);
+    --bg-active: lch(89.54% 0.5 282);
+    --border-1: lch(95.24% 0 282);
+    --border-2: lch(88.49% 0 282);
+    --border-3: lch(84.44% 0 282);
+    --tree-line: lch(76% 0 282);
+    --text-1: lch(9.794% 0 282);
+    --text-2: lch(19.588% 1.25 282);
+    --text-3: lch(39.176% 1.25 282);
+    --text-4: lch(64.64% 1.25 282);
+    --text-5: lch(64.64% 1.25 282);
+    --accent: lch(53% 52.26 286.91);
+    --accent-hover: lch(47% 50.26 286.91);
+    --on-accent: lch(100% 5 286.91);
+    --link: lch(44.073% 70 286.91);
+    --selection: lch(93% 5 282);
+    --success: lch(50% 80 141.95);
+    --warning: lch(50% 80 85);
+    --danger: lch(50% 80 29);
+    --info: lch(53% 52.26 286.91);
+    --bg-card: lch(100% 0 282);
+    --shadow-card: lch(0 0 0 / 0.088) 0 0 0 0.5px, lch(0 0 0 / 0.02) 0 3px 6px -2px, lch(0 0 0 / 0.04) 0 1px 1px 0;
     --code-keyword: #8250df;
     --code-function: #0550ae;
     --code-string: #116329;
@@ -58,16 +31,83 @@
 }
 
 .dark {
-    --bg: #08090a;
-    --bg-soft: #0f1011;
-    --line: #23252a;
-    --text-primary: #f7f8f8;
-    --text-secondary: #d0d6e0;
-    --text-tertiary: #8a8f98;
-    --text-quaternary: #62666d;
-
+    --bg-app: lch(2.595% 0.4 272);
+    --bg-panel: lch(5.52% 0.4 272);
+    --bg-raised: lch(9.232% 0.85 272);
+    --bg-hover: lch(11.5% 0.9 272);
+    --bg-active: lch(16.706% 0.979 272);
+    --border-1: lch(9.84% 1.48 272);
+    --border-2: lch(14.16% 1.48 272);
+    --border-3: lch(16.32% 1.48 272);
+    --tree-line: lch(27% 1.48 272);
+    --text-1: lch(100% 0 272);
+    --text-2: lch(90.451% 1.2 272);
+    --text-3: lch(61.803% 1.2 272);
+    --text-4: lch(45% 1.2 272);
+    --text-5: lch(36.975% 1.2 272);
+    --accent: lch(47.918% 59.303 288.421);
+    --accent-hover: lch(52.418% 61.103 288.421);
+    --on-accent: lch(100% 5 288.421);
+    --link: lch(80% 80 288.43);
+    --selection: lch(12.5% 6 282);
+    --success: #4cb782;
+    --warning: lch(80% 90 85);
+    --danger: lch(65.2% 73 29);
+    --info: #5e6ad2;
+    --bg-card: lch(9.232% 0.85 272);
+    --shadow-card: lch(100% 0 0 / 0.083) 0 0 0 0.5px, lch(0 0 0 / 0.3) 0 0.5px 1px 1px;
     --code-keyword: #c4a7ff;
     --code-function: #828fff;
     --code-string: #7ec699;
     --code-constant: #e5a66b;
+}
+
+:root {
+    --font: 'Inter Variable', 'Inter', 'SF Pro Display', -apple-system, system-ui, sans-serif;
+    --mono: 'JetBrains Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace;
+    --font-size-xs: 12px;
+    --font-size-sm: 13px;
+    --font-size-md: 14px;
+    --font-size-lg: 15px;
+    --font-size-xl: 18px;
+    --font-size-2xl: 24px;
+    --font-size-read: 16px;
+    --font-size-read-title: 32px;
+    --font-size-read-h2: 22px;
+    --font-size-read-h3: 18px;
+    --weight-regular: 450;
+    --weight-medium: 500;
+    --weight-semibold: 600;
+    --weight-bold: 700;
+
+    --radius-mark: 4px;
+    --radius-control: 6px;
+    --radius-field: 8px;
+    --radius-card: 10px;
+    --radius-panel: 12px;
+    --radius-pill: 9999px;
+
+    --control-xs: 20px;
+    --control-sm: 24px;
+    --control-md: 28px;
+    --control-lg: 32px;
+    --icon-sm: 14px;
+    --icon-md: 16px;
+    --row: 44px;
+    --column: 680px;
+
+    --space-2: 2px;
+    --space-4: 4px;
+    --space-6: 6px;
+    --space-8: 8px;
+    --space-10: 10px;
+    --space-12: 12px;
+    --space-16: 16px;
+    --space-24: 24px;
+    --space-32: 32px;
+    --space-48: 48px;
+
+    --ease-glide: cubic-bezier(0.3, 0.7, 0, 1);
+    --duration-quick: 0.1s;
+    --duration-state: 0.15s;
 }

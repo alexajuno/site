@@ -1,13 +1,41 @@
 ---
-import ThemeToggle from '@/components/ThemeToggle.astro';
+import Icon from '@/components/Icon.astro';
 import { links } from '@/lib/links';
 ---
 
-<footer class="border-t border-line">
-	<div class="mx-auto flex max-w-frame items-center justify-between gap-4 px-6 py-6 text-small">
-		<p class="flex gap-5">
-			{links.map(({ label, href }) => <a href={href} class="text-tertiary hover:text-primary">{label}</a>)}
+<footer>
+	<div class="inner">
+		<p class="links">
+			{
+				links.map(({ label, href, icon }) => (
+					<a href={href} aria-label={label} title={label}>
+						<Icon name={icon} />
+					</a>
+				))
+			}
 		</p>
-		<ThemeToggle />
 	</div>
 </footer>
+
+<style>
+	footer { border-top: 1px solid var(--border-1); }
+	.inner {
+		max-width: calc(var(--column) + 2 * var(--space-24));
+		margin: 0 auto;
+		padding: var(--space-16) var(--space-24);
+		display: flex;
+		align-items: center;
+	}
+	.links { display: flex; gap: var(--space-2); margin-left: calc(-1 * var(--space-6)); }
+	.links a {
+		display: grid;
+		place-items: center;
+		width: var(--control-md);
+		height: var(--control-md);
+		border-radius: var(--radius-control);
+		color: var(--text-3);
+		transition: background var(--duration-quick), color var(--duration-quick);
+	}
+	.links a:hover { background: var(--bg-hover); color: var(--text-1); }
+	@media (max-width: 560px) { .inner { padding: var(--space-16); } }
+</style>

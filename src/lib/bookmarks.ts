@@ -1,5 +1,5 @@
 import { getCollection } from 'astro:content';
-import { formatDayMonth, formatDayMonthYear, getYear } from '@/lib/posts';
+import { formatDayMonth, getYear } from '@/lib/posts';
 
 export type Bookmark = {
 	url: string;
@@ -10,8 +10,9 @@ export type Bookmark = {
 	shownDate: string;
 };
 
+export type BookmarkYear = { year: number; bookmarks: Bookmark[] };
+
 export async function getSortedBookmarks(): Promise<Bookmark[]> {
-	const thisYear = getYear(new Date());
 	const entries = await getCollection('bookmarks');
 	return entries
 		.sort((a, b) => b.data.added.valueOf() - a.data.added.valueOf())
@@ -21,6 +22,13 @@ export async function getSortedBookmarks(): Promise<Bookmark[]> {
 			note,
 			added,
 			host: new URL(url).hostname.replace(/^www\./, ''),
-			shownDate: getYear(added) === thisYear ? formatDayMonth(added) : formatDayMonthYear(added),
+			shownDate: formatDayMonth(added),
 		}));
+}
+
+export async function getBookmarksByYear(): Promise<BookmarkYear[]> {
+	return [...Map.groupBy(await getSortedBookmarks(), (bookmark) => getYear(bookmark.added))].map(([year, bookmarks]) => ({
+		year,
+		bookmarks,
+	}));
 }

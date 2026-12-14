@@ -1,4 +1,6 @@
 ---
+import Icon from '@/components/Icon.astro';
+
 interface Props {
 	title: string;
 	crumb?: { label: string; href: string };
@@ -7,8 +9,43 @@ interface Props {
 const { title, crumb } = Astro.props;
 ---
 
-<header class="mb-14 text-center">
-	{crumb && <a href={crumb.href} class="mb-3 inline-block text-small font-medium text-tertiary hover:text-primary">{crumb.label}</a>}
-	<h1 class="text-title font-semibold text-balance text-primary md:text-display">{title}</h1>
+<header class="head">
+	{
+		crumb && (
+			<a href={crumb.href} class="crumb">
+				<Icon name="back" size={14} />
+				<span>{crumb.label}</span>
+			</a>
+		)
+	}
+	<h1>{title}</h1>
 	<slot />
 </header>
+
+<style>
+	.head { margin-bottom: var(--space-32); }
+	.crumb {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--space-4);
+		height: var(--control-sm);
+		margin: 0 0 var(--space-16) calc(-1 * var(--space-6));
+		padding: 0 var(--space-8) 0 var(--space-4);
+		border-radius: var(--radius-control);
+		font-size: var(--font-size-sm);
+		font-weight: var(--weight-medium);
+		color: var(--text-3);
+		transition: background var(--duration-quick), color var(--duration-quick);
+	}
+	.crumb :global(svg) { translate: 0 -1px; }
+	.crumb:hover { background: var(--bg-hover); color: var(--text-1); }
+	h1 {
+		font-size: var(--font-size-read-title);
+		line-height: 1.25;
+		letter-spacing: -0.4px;
+		font-weight: var(--weight-semibold);
+		color: var(--text-1);
+		text-wrap: balance;
+	}
+	@media (max-width: 560px) { h1 { font-size: var(--font-size-2xl); } }
+</style>

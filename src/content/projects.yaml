@@ -1,16 +1,24 @@
-# Listed in `order`. `summary` is one line under the name. Leave `url` out for a private repo.
+# Listed in `order`. `summary` is one line under the name.
 - name: pool
   order: 1
   url: https://github.com/alexajuno/pool
-  summary: runs repos' checks for many coding sessions at once on one machine.
+  summary: resource management for coding agents sharing one computer.
 - name: desk
   order: 2
   url: https://github.com/alexajuno/desk
-  summary: work with AI agents without losing track of what they're doing.
+  summary: a Linear-style workspace for running coding agents.
 - name: phileas
   order: 3
   url: https://github.com/alexajuno/phileas
-  summary: a local memory layer for AI, read and written through MCP.
+  summary: a local memory layer that lets AI remember across sessions and tools.
 - name: genshin-calc
   order: 4
   summary: genshin account dashboard and planner on gcsim.
+- name: bridz
+  order: 5
+  url: https://bridz.io
+  summary: a customer feedback and roadmap tool.
+- name: imagenhub
+  order: 6
+  url: https://imagenhub.ai
+  summary: an AI image editing and generation platform.

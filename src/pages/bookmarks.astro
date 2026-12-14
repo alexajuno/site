@@ -1,13 +1,23 @@
 ---
 import Layout from '@/layouts/Layout.astro';
-import EntryList from '@/components/EntryList.astro';
-import PageHeader from '@/components/PageHeader.astro';
-import { getSortedBookmarks } from '@/lib/bookmarks';
+import Timeline from '@/components/Timeline.astro';
+import { getBookmarksByYear } from '@/lib/bookmarks';
 
-const bookmarks = await getSortedBookmarks();
+const years = await getBookmarksByYear();
 ---
 
 <Layout title="Bookmarks" description="Engineering links alexajuno found worth keeping.">
-	<PageHeader title="Bookmarks" />
-	<EntryList entries={bookmarks.map(({ url, title, note, host, shownDate }) => ({ href: url, title, detail: note ?? host, meta: shownDate, external: true }))} />
+	<Timeline
+		groups={years.map(({ year, bookmarks }) => ({
+			label: year,
+			entries: bookmarks.map(({ url, title, note, host, shownDate }) => ({
+				href: url,
+				title,
+				detail: note ?? host,
+				meta: shownDate,
+				external: true,
+				favicon: `https://www.google.com/s2/favicons?domain=${host}&sz=32`,
+			})),
+		}))}
+	/>
 </Layout>

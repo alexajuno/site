@@ -1,8 +1,6 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 
-import tailwindcss from '@tailwindcss/vite';
-
 // https://astro.build/config
 export default defineConfig({
   // Canonical links and the RSS feed build absolute URLs from this, so a wrong
@@ -15,9 +13,5 @@ export default defineConfig({
     shikiConfig: {
       theme: 'css-variables'
     }
-  },
-
-  vite: {
-    plugins: [tailwindcss()]
   }
 });
