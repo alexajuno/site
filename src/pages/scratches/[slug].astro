@@ -19,7 +19,7 @@ const { Content } = await render(post);
 
 <Layout title={post.data.title} description={`${post.data.title} — written ${formatLongDate(post.data.pubDate)}.`}>
 	<article>
-		<PageHeader title={post.data.title} crumb={{ label: 'blog', href: '/' }}>
+		<PageHeader title={post.data.title} crumb={{ label: 'writing', href: '/' }}>
 			<time datetime={post.data.pubDate.toISOString()} class="mt-6 block text-tertiary">{formatLongDate(post.data.pubDate)}</time>
 		</PageHeader>
 		<div class="prose-post">
