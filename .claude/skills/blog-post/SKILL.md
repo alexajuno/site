@@ -1,6 +1,6 @@
 ---
 name: blog-post
-description: How the user writes posts for their blog in this repo (alexajuno.com, Astro, posts in src/content/blog) - the voice, how generic a story from work should be, titles, numbers, diagrams and refs, and how a post is checked and published. Use whenever writing, drafting, editing, shortening or retitling a post here, or turning a problem, fix or lesson from a work session or desk issue into a post, even when "blog" is not said. Triggers include "write a blog about", "a post on", "turn this into a post", "blog this", "new post", "shorter title", "make it more generic", "fix the wording in the post".
+description: How the user writes posts for their blog in this repo (alexajuno.com, Astro, posts in src/content/blog) - the voice, how generic a story from work should be, titles, numbers, diagrams and refs, and how a post is checked and published. Use whenever writing, drafting, editing, shortening or retitling a post here, or turning a problem, fix or lesson from a work session or rein issue into a post, even when "blog" is not said. Triggers include "write a blog about", "a post on", "turn this into a post", "blog this", "new post", "shorter title", "make it more generic", "fix the wording in the post".
 ---
 
 # Writing a post
@@ -9,7 +9,7 @@ The user writes short, plain posts about technical problems they met at work and
 
 ## Before writing
 
-- Find the source: the desk issue or session the problem came from (its Context, Plan and Result) and any scout findings in `~/notes/findings`. Take the facts from there, not from memory.
+- Find the source: the rein issue or session the problem came from (its Context, Plan and Result) and any scout findings in `~/notes/findings`. Take the facts from there, not from memory.
 - Read the latest posts in `src/content/blog` for the voice. The ones the user shaped most are `a-hot-row-on-last-used-at.md` and `fetching-user-supplied-urls.md`.
 
 ## What a post is
