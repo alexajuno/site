@@ -3,10 +3,10 @@
   order: 1
   url: https://github.com/alexajuno/pool
   summary: resource management for coding agents sharing one computer.
-- name: desk
+- name: rein
   order: 2
-  url: https://github.com/alexajuno/desk
-  summary: a Linear-style workspace for running coding agents.
+  url: https://github.com/alexajuno/rein
+  summary: a small layer over Claude Code, made for one person.
 - name: phileas
   order: 3
   url: https://github.com/alexajuno/phileas
